@@ -2,22 +2,17 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Terminal,
-  ArrowRight,
-  Code2,
-  Mail,
-} from "lucide-react";
+import { Terminal, ArrowRight, Code2, Mail } from "lucide-react";
 
 import Projects from "./Projects";
 import About from "./About";
 
 const logs = [
   "GET /api/v1/auth/jwt 200 OK - 12ms",
-  "REDIS: SET lock:beautician_slot_42 NX EX 30",
-  "CELERY: Executing task calculate_fraud_risk[#4921]",
-  "POSTGRES: SELECT * FROM tickets WHERE status='OPEN'",
-  "DOCKER: Container backend-api healthy on :8000",
+  "KAFKA: Consumed 500 events from user-events topic",
+  "CELERY: Executing task process_telemetry[#8932]",
+  "REDIS: Cache HIT for url:custom-alias",
+  "DOCKER: Container sentinella_backend healthy on :8000",
 ];
 
 export default function Home() {
@@ -93,7 +88,6 @@ export default function Home() {
 
       {/* MAIN WEBSITE CONTENT */}
       <main className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col justify-between p-6 md:p-16 relative overflow-hidden font-sans">
-
         {/* Background Gradients */}
         <motion.div
           animate={{
@@ -121,7 +115,6 @@ export default function Home() {
 
         {/* Top Header */}
         <header className="flex justify-between items-center z-10 border-b border-neutral-800/80 pb-4 mb-8">
-
           <div className="flex items-center space-x-2">
             <Terminal className="w-5 h-5 text-emerald-400" />
 
@@ -131,12 +124,9 @@ export default function Home() {
           </div>
 
           <div className="flex items-center space-x-4">
-
             <div className="hidden sm:flex items-center space-x-2 bg-emerald-950/60 border border-emerald-800/50 px-3 py-1 rounded-full text-xs text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>
-                Available for Backend / Software Engineer Roles
-              </span>
+              <span>Available for Backend / Software Engineer Roles</span>
             </div>
 
             <a
@@ -156,20 +146,15 @@ export default function Home() {
               className="text-neutral-400 hover:text-white transition-colors"
               title="LinkedIn Profile"
             >
-              <svg
-                className="w-4 h-4 fill-current"
-                viewBox="0 0 24 24"
-              >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
             </a>
-
           </div>
         </header>
 
         {/* Hero Section */}
         <section className="py-12 z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-6xl">
-
           <motion.div
             initial={{
               opacity: 0,
@@ -186,21 +171,18 @@ export default function Home() {
             className="lg:col-span-7"
           >
             <p className="font-mono text-xs md:text-sm text-emerald-400 uppercase tracking-widest mb-3">
-              Software Developer • AI & Machine Learning
+              Backend & AI Engineer • Distributed Systems
             </p>
-
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              Designing backend systems & AI-powered web applications.
+              Building distributed systems & scalable AI architectures.
             </h1>
 
             <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mb-8 leading-relaxed">
-              Specialized in Python (FastAPI), ML predictive pipelines,
-              Next.js, and concurrent API design to solve real-world
-              problems.
+              Specialized in Python, FastAPI, Kafka, and Redis. I architect
+              event-driven microservices and real-time data pipelines.
             </p>
 
             <div className="flex flex-wrap gap-4 items-center">
-
               <a
                 href="#projects"
                 className="flex items-center gap-2 bg-white text-black font-semibold px-6 py-3 rounded-lg hover:bg-neutral-200 transition-all text-sm"
@@ -216,7 +198,6 @@ export default function Home() {
                 <Mail className="w-4 h-4" />
                 <span>Get in Touch</span>
               </a>
-
             </div>
           </motion.div>
 
@@ -236,9 +217,7 @@ export default function Home() {
             }}
             className="lg:col-span-5 bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 font-mono text-xs shadow-2xl"
           >
-
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800">
-
               <div className="flex space-x-1.5">
                 <span className="w-3 h-3 rounded-full bg-red-500/80" />
                 <span className="w-3 h-3 rounded-full bg-amber-500/80" />
@@ -248,11 +227,9 @@ export default function Home() {
               <span className="text-neutral-500 text-[10px] uppercase tracking-wider">
                 System Execution Monitor
               </span>
-
             </div>
 
             <div className="space-y-2 text-neutral-400 min-h-[120px] flex flex-col justify-center">
-
               <p className="text-neutral-500">
                 $ systemctl status backend.service
               </p>
@@ -275,10 +252,8 @@ export default function Home() {
               >
                 &gt; {logs[logIndex]}
               </motion.p>
-
             </div>
           </motion.div>
-
         </section>
 
         {/* About Section */}
@@ -286,7 +261,6 @@ export default function Home() {
 
         {/* Projects Grid Section */}
         <Projects />
-
       </main>
     </>
   );
