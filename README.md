@@ -1,647 +1,320 @@
-# Himanshu Rathod — Software Engineering Portfolio
+Himanshu Rathod — Backend Engineer
+Building reliable, concurrency-safe backend systems, distributed applications, asynchronous pipelines, and AI-powered services.
 
-> A modern software engineering portfolio focused on backend systems, AI/ML applications, full-stack development, APIs, authentication, and scalable software architecture.
+🌐 Portfolio: himanshu-backend.vercel.app
 
-**Live Portfolio:** [View Portfolio](https://himanshu-portfolio-murex-rho.vercel.app/)
+💻 GitHub: codingbetas · 💼 LinkedIn: Himanshu Rathod · 📧 Email: codewithhr@gmail.com
 
-📧 **Email:** [codewithhr@gmail.com](mailto:codewithhr@gmail.com)
+About Me
 
-💼 **LinkedIn:** [Himanshu Rathod](https://linkedin.com/in/himanshu-rathod-5815991bb)
+I'm Himanshu Rathod, a Backend Engineer focused on designing and building reliable backend systems using Python, FastAPI, PostgreSQL, and Redis.
 
-💻 **GitHub:** [codingbetas](https://github.com/codingbetas)
+My engineering interests include concurrency control, distributed locking, idempotent APIs, database transactions, asynchronous processing, event-driven architecture, and AI-powered backend applications.
 
----
+I enjoy solving problems beyond basic CRUD operations — understanding race conditions, ensuring data consistency, designing reliable workflows, and building systems that behave predictably under concurrent workloads.
 
-## 👋 About
+Engineering Highlights
+6 featured backend and full-stack engineering projects.
+41 pytest tests across my three most-tested projects.
+2 live project deployments.
+8 additional distributed-systems and AI engineering repositories.
+Practical implementations of distributed locking, idempotency, transactional outbox patterns, and asynchronous processing.
 
-I'm **Himanshu Rathod**, a software developer focused on building backend systems, AI/ML applications, APIs, and full-stack web applications.
+Location: Mumbai, India
+Education: B.Tech in Computer Science Engineering · 2024 · 8.13 CGPA
 
-My primary interests are:
+Tech Stack
+Category	Technologies
+Languages	Python, JavaScript, TypeScript, SQL
+Backend	FastAPI, REST APIs, SQLAlchemy, JWT
+Databases	PostgreSQL, SQLite
+Caching	Redis, Upstash
+Distributed Systems	Apache Kafka, RabbitMQ, Distributed Locking
+Async Processing	Celery, AsyncIO, Background Workers
+AI / ML	scikit-learn, RAG, pgvector, Gemini, Groq
+Frontend	Next.js, React, TypeScript, Tailwind CSS
+DevOps	Docker, Git, GitHub Actions, CI/CD
+Deployment	Vercel, Render, Supabase
+Featured Projects
+1. SaaS Subscription System
 
-- Backend engineering
-- REST API development
-- Authentication & authorization
-- Database-backed applications
-- AI/ML backend systems
-- Full-stack development
-- Distributed and asynchronous architectures
-- Scalable software design
-- Cloud-oriented application development
+Payments · Distributed Systems · Backend Architecture
 
-I enjoy understanding what happens behind an API request — from authentication and business logic to database operations, concurrency, background processing, and system reliability.
+A production-style SaaS billing platform with a decoupled Next.js frontend and FastAPI backend.
 
----
+Key Engineering Features
 
-# 🚀 Portfolio Overview
+Razorpay payment integration with HMAC-SHA256 webhook signature verification.
+Idempotency-key middleware with PostgreSQL row-level locking.
+Transactional outbox pattern for reliable asynchronous side effects.
+Redis-backed distributed rate limiting.
+Argon2 password hashing and JWT authentication.
+AI-powered System Architect Studio with Mermaid diagrams and API contracts.
+Multi-provider AI integration supporting Groq, OpenAI, Gemini, and OpenRouter.
 
-This portfolio is built as a modern Next.js application and presents my software engineering projects, technical capabilities, and engineering interests.
+Tech: Python, FastAPI, SQLAlchemy 2.0, PostgreSQL, Redis, Razorpay, Next.js 16.
 
-The portfolio includes:
+Links: Live Frontend · API Docs · Source Code
 
-- Interactive engineering-focused UI
-- Animated sections using Framer Motion
-- Responsive layouts
-- Project showcase
-- Live project links
-- GitHub repository links
-- Backend/API demonstrations
-- Automated quote stream
-- Technical architecture highlights
+2. Atoma — Booking Backend
 
----
+Concurrency · Distributed Locking · State Machines
 
-# 🏗️ Technology Stack
+A booking backend designed to prevent double-booking under concurrent requests.
 
-## Frontend
+Key Engineering Features
 
-- Next.js
-- React
-- TypeScript
-- JavaScript
-- Tailwind CSS
-- Framer Motion
-- Lucide React
+JWT authentication with three-role RBAC.
+Five-state booking lifecycle with strict transition validation.
+Redis distributed locking to serialize competing booking requests.
+PostgreSQL transactions and Alembic migrations.
+23 pytest tests covering authentication, authorization, state transitions, and concurrency.
+Concurrent booking tests verifying that competing requests cannot successfully reserve the same beautician.
 
-## Backend
+Tech: Python, FastAPI, PostgreSQL, Redis, SQLAlchemy, Alembic, Pytest.
 
-- Python
-- FastAPI
-- REST APIs
-- SQLAlchemy
-- JWT Authentication
-- Uvicorn
+Links: Live API Docs · Source Code
 
-## AI / Machine Learning
+3. SnapURL — URL Shortener
 
-- Scikit-learn
-- TF-IDF
-- Cosine Similarity
-- Machine Learning APIs
-- Predictive modeling
+Race Conditions · Atomic Database Operations · Redis Caching
 
-## Databases
+A full-stack URL shortening and analytics platform with custom aliases, expiration handling, and high-speed redirects.
 
-- SQLite
-- SQLAlchemy ORM
+Key Engineering Features
 
-## Data & Analytics
+Custom short URL aliases and TTL-based expiration.
+Redis caching for frequently accessed redirects.
+Rate limiting for URL creation endpoints.
+Fixed short-code collision race conditions using database unique constraints.
+Fixed lost click-counter updates using atomic SQL UPDATE operations.
+Verified concurrent click updates using a 20-thread concurrency test.
+Seven pytest tests covering core functionality and concurrency.
 
-- Python
-- Pandas
-- Streamlit
-- Data visualization
+Tech: Python, FastAPI, PostgreSQL, Redis, SQLAlchemy, Alembic, Next.js, TypeScript.
 
-## Development & Deployment
+Links: Live Frontend · Backend API Docs · Source Code
 
-- Git
-- GitHub
-- Vercel
-- Railway
-- Render
-- Streamlit
+4. FraudShield AI — Async Fraud Detection
 
----
+Applied Machine Learning · Asynchronous Processing
 
-# 📂 Project Portfolio
-
-## 1. SupportFlow CRM
-
-**Category:** Full-Stack • Ticket Management
-
-A customer support ticket management platform designed around structured ticket workflows, authentication, authorization, and state management.
-
-### Key Features
-
-- Customer support ticket management
-- JWT-based authentication
-- Role-based access control
-- Ticket lifecycle management
-- Ticket status tracking
-- Backend API architecture
-- Database persistence
-- Structured frontend/backend interaction
-
-### Technology
-
-```text
-FastAPI
-SQLAlchemy
-SQLite
-JavaScript
-HTML
-CSS
-JWT
-```
-
-### Links : 
-
-🌐 **Live Application:** [Open Live Application](https://supportflow-crm-production.up.railway.app/)
-
-💻 **Source Code:** [View GitHub Repository](https://github.com/codingbetas/supportflow-crm)
-
-## 2. Mason Home Dashboard
-
-**Category:** Data Analytics • Streamlit
-
-An interactive analytics dashboard designed for product and inventory analysis.
-
-### Key Features
-
-- Product categorization
-- Price distribution analysis
-- Inventory tracking
-- Data processing using Pandas
-- Interactive analytics
-- Visual representation of business data
-
-### Technology
-```
-Python
-Streamlit
-Pandas
-Data Visualization
-```
-
-### Links: 
-
-💻 **Source Code:** [View GitHub Repository](https://github.com/codingbetas/mason-home-dashboard)
-
-
-## 3. SnapURL Analytics Platform
-
-**Category:** Full-Stack • URL Shortening & Analytics
-
-A full-stack URL shortening system with custom aliases, expiration handling, redirection, and click analytics.
-
-### Key Features
-
-- URL shortening
-- Custom alias reservation
-- URL expiration
-- Fast URL redirection
-- Click tracking
-- Analytics
-- REST API
-- Full-stack frontend/backend architecture
-
-### Technology
-```
-Next.js
-TypeScript
-FastAPI
-SQLite
-Tailwind CSS
-```
-
-### Links:
-
-🌐 **Live Application:** [Open Live Application](https://snapurl-url-shortener.vercel.app/)
-
-💻 **Source Code:** [View GitHub Repository](https://github.com/codingbetas/snapurl-url-shortener)
-
-
-## 4. SaaS Subscription System
-
-**Category:** Backend Architecture • Authentication & Subscription Management
-
-A backend-focused SaaS subscription management system implementing user authentication, subscription tiers, and customer billing status tracking.
-
-### Key Features
-
-- JWT authentication
-- User management
-- Subscription plan management
-- Tier-based access
-- Customer subscription status
-- Backend API architecture
-- Database persistence
-  
-### Technology
-```
-Next.js
-TypeScript
-FastAPI
-SQLite
-SQLAlchemy
-JWT
-```
-
-### Links: 
-
-🌐 **Live Application:** [View Live Application](https://saas-subscription-system.vercel.app/)
-
-
-💻 **Source Code:** [View GitHub Repository](https://github.com/codingbetas/saas-subscription-system)
-
-## 5. AI Resume Matcher API
-
-**Category:** AI / ML Backend
-
-A FastAPI-based machine learning service that evaluates the similarity between candidate resumes and job descriptions.
-
-### Approach: 
-The system uses:
-
-- Text preprocessing
-- TF-IDF vectorization
-- Vector representation of resume and job description
-- Cosine similarity
-- Similarity scoring through an API
-
-### Key Features
-
-- Resume/job-description comparison
-- TF-IDF vectorization
-- Cosine similarity
-- REST API
-- Interactive Swagger documentation
-- Machine-learning powered scoring
-  
-### Technology
-```
-Python
-FastAPI
-Scikit-learn
-TF-IDF
-Cosine Similarity
-REST API
-```
-  
- ### Links:
-
-🌐 **Swagger API:** [View Swagger API](https://ai-powered-resume-matching.onrender.com/docs)
-
-💻 **Source Code:** [View GitHub Repository](https://github.com/codingbetas/ai-powered-resume-matching)
-
-## 6. FraudShield AI Engine
-
-**Category:** Machine Learning • Financial Security
-
-A machine-learning backend API designed to predict potentially fraudulent financial transactions.
-
-### Features
-
-- Transaction fraud prediction
-- Machine learning inference
-- REST API
-- FastAPI backend
-- Real-time prediction workflow
-- Scikit-learn integration
-  
-### Technology
-```
-Python
-FastAPI
-Scikit-learn
-Uvicorn
-Machine Learning
-```
-### Links : 
-
-💻 **Source Code:** [View GitHub Repository](https://github.com/codingbetas/fraudshield-ai)
-
-
-## 7. Beautician Booking Engine
-
-**Category:** Backend • Concurrency & Access Control
-
-A RESTful appointment booking backend with authentication, authorization, administrative controls, and appointment slot management.
-
-### Key Features
-- User authentication
-- JWT authorization
-- Role-based admin controls
-- Appointment management
-- Slot reservation
-- Database-backed booking system
-- REST API architecture
-  
-### Technology
-```
-Python
-FastAPI
-SQLAlchemy
-JWT
-SQLite
-```
-
-### Links:
-
-💻 **Source Code:** [View GitHub Repository](https://github.com/codingbetas/beautician-booking)
-
-
-## 🧠 Engineering Focus
-
-My projects are primarily focused on understanding how applications behave beyond the UI.
-
-## Backend Engineering
-
-### Experience with:
-- REST APIs
-- Request/response lifecycle
-- Authentication
-- Authorization
-- JWT
-- CRUD operations
-- Database integration
-- API validation
-- Error handling
-- Service architecture
-
-## Database Systems
-
-### Experience with:
-- Relational database concepts
-- SQLite
-- SQLAlchemy
-- ORM-based database access
-- Data persistence
-- Query-driven application logic
-
-## AI / Machine Learning
-
-### Experience with:
-- Feature extraction
-- TF-IDF
-- Similarity scoring
-- Classification-oriented workflows
-- Model inference
-- ML API integration
-
-## Full-Stack Development
-
-### I work across the application stack:
-```
-Frontend
-   ↓
-API
-   ↓
-Business Logic
-   ↓
-Database
-```
-
-### using technologies such as:
-```
-Next.js
+An asynchronous fraud detection backend combining supervised classification and unsupervised anomaly detection.
+
+Key Engineering Features
+
+Random Forest and Isolation Forest models.
+Trained using the Kaggle credit-card transaction dataset containing 284,807 transactions.
+Eight selected PCA-transformed input features.
+Celery and Redis background processing.
+Task-based prediction workflow with asynchronous result retrieval.
+Redis-backed prediction metrics.
+Eleven pytest tests.
+
+Reported Model Results
+
+Random Forest: 0.9531 AUC-ROC.
+Isolation Forest: 0.8163 recall.
+
+Reported project evaluation results; not independently verified production performance.
+
+Tech: Python, FastAPI, Celery, Redis, scikit-learn, SQLite, Pytest.
+
+Links: Source Code
+
+5. Sentinella Enterprise — AIOps Platform
+
+Real-Time Systems · AI Engineering · Infrastructure Monitoring
+
+A real-time infrastructure monitoring platform combining machine-learning anomaly detection with LLM-powered SRE diagnostics.
+
+Key Engineering Features
+
+System telemetry collection for CPU, memory, and processes.
+Real-time telemetry streaming through WebSockets.
+Isolation Forest-based anomaly detection.
+Gemini-powered root-cause analysis and remediation recommendations.
+Celery background processing.
+JWT authentication with admin/operator roles.
+Administrative system controls and audit report exports.
+Docker Compose deployment.
+
+Tech: Python, FastAPI, PostgreSQL, Redis, Celery, Isolation Forest, Gemini API, Next.js 16, React, Docker, WebSockets.
+
+Links: GitHub Repository
+
+6. Real-Time Chat Backend
+
+WebSockets · Stateful Connections · Authentication
+
+A real-time messaging backend supporting authenticated clients, persistent connections, and database-backed message history.
+
+Key Engineering Features
+
+Bidirectional communication using WebSockets.
+Stateful connection management.
+JWT authentication for protected endpoints and WebSocket connections.
+PostgreSQL persistence for users and messages.
+SQLAlchemy relational data modeling.
+Alembic database migrations.
+Message history retrieval.
+
+Tech: Python, FastAPI, WebSockets, PostgreSQL, SQLAlchemy, Alembic, JWT, Uvicorn.
+
+Links: GitHub Repository
+
+Additional Distributed Systems Projects
+Project	Engineering Focus
+Cloud File Storage	S3-style storage, MinIO, presigned URLs, Kafka
+ML Pipeline MLOps	MLflow tracking, model registry, FastAPI inference
+Distributed Cache	Redis-inspired cache, TCP sockets, consistent hashing, LRU
+Distributed Task System	Celery, RabbitMQ, Redis, Docker orchestration
+Microservices E-commerce	Database-per-service, RabbitMQ, REST APIs
+Real-Time Analytics Pipeline	Kafka, PostgreSQL, Grafana
+RAG Knowledge Base	pgvector, sentence-transformers, Groq
+Customs AI Extractor	Gemini document extraction, confidence scoring
+Engineering Focus
+Backend Engineering
+REST API design and development.
+Authentication and authorization.
+JWT and role-based access control.
+Database transactions and consistency.
+Idempotent API design.
+Error handling and validation.
+Distributed Systems
+Distributed locking with Redis.
+Race condition prevention.
+Atomic database operations.
+Event-driven architecture.
+Transactional outbox patterns.
+Message queues and asynchronous workers.
+Distributed caching.
+Database Engineering
+PostgreSQL and relational database design.
+SQLAlchemy ORM.
+Alembic migrations.
+Transaction management.
+Query optimization fundamentals.
+Redis caching strategies.
+AI Engineering
+Machine learning inference APIs.
+Random Forest and Isolation Forest.
+Retrieval-Augmented Generation.
+Vector search with pgvector.
+LLM integrations.
+AI-powered engineering tools.
+Reliability & Testing
+Pytest-based testing.
+Concurrency testing.
+API integration testing.
+Webhook verification.
+CI/CD workflows.
+Docker-based development and deployment.
+Portfolio Architecture
+
+My portfolio is built using a component-based Next.js architecture.
+
+Technology
+
+Next.js 16 App Router
 React
 TypeScript
-FastAPI
-Python
-SQLAlchemy
-SQLite
-```
+Tailwind CSS v4
+Framer Motion
+Lucide React
+Vercel
 
-## ⚙️ Portfolio Architecture
+Project Structure
 
-The portfolio itself uses a component-based Next.js architecture.
-```
+text
 app/
 ├── page.tsx
 ├── About.tsx
+├── Skills.tsx
 ├── Projects.tsx
+├── Contact.tsx
+├── layout.tsx
+├── globals.css
 └── api/
     └── quote/
         └── route.ts
-```
 
-### page.tsx
 
-Responsible for:
-- Main portfolio layout
-- Hero section
-- Navigation/header
-- System execution monitor
-- About section integration
-- Project section integration
-- Page-level animations
+Highlights
 
-### About.tsx
+Responsive engineering-focused interface.
+Dark, light, and system theme support.
+Animated project sections.
+Interactive terminal-inspired elements.
+Automated engineering quote stream.
+Quote API with module-level caching.
+Project showcases with live application and repository links.
+Running the Portfolio Locally
+Prerequisites
+Node.js
+npm
+Git
+Installation
+bash
+git clone https://github.com/codingbetas/himanshu-backend.git
 
-Responsible for:
-- Engineering narrative
-- Technical focus
-- Global Mindset Stream
-- Quote presentation
-- Architectural pillars
+cd himanshu-backend
 
-### Projects.tsx
-
-Responsible for:
-- Project cards
-- Technology tags
-- Live application links
-- GitHub links
-- Project descriptions
-- Architecture-focused presentation
-  
-### /api/quote/route.ts
-
-Provides the backend endpoint used by the portfolio's quote stream.
-
-The endpoint retrieves a random quote from the external quote dataset and returns a normalized quote object to the frontend.
-
-## 💬 Global Mindset Stream
-
-The portfolio contains an automated quote stream designed to present ideas from thinkers and writers from different parts of the world.
-
-The stream focuses on themes such as:
-
-- Philosophy
-- Science
-- Technology
-- Literature
-- Personal development
-- Historical thinkers
-- Global perspectives
-
-The frontend periodically requests a new quote from:
-```
-/api/quote
-```
-
-The returned quote is then displayed using an animated transition.
-
-The quote stream is designed to:
-
-- Provide perspectives from different parts of the world
-- Maintain diverse global perspectives
-- Retrieve randomly selected quotes from the external dataset
-- Normalize quote data before returning it
-- Separate quote selection logic from the frontend UI
-
-## 🎨 Design Philosophy
-
-The portfolio follows a dark, engineering-oriented visual style.
-
-The interface uses:
-
-- Dark neutral backgrounds
-- Emerald accent colors
-- Monospace technical elements
-- Terminal-inspired UI
-- Subtle animated gradients
-- Framer Motion transitions
-- Responsive layouts
-- Minimal visual clutter
-
-The goal is to make the portfolio feel closer to an engineering system interface rather than a traditional resume website.
-
-## 📱 Responsive Design
-
-The portfolio is designed to work across:
-
-- Desktop
-- Laptop
-- Tablet
-- Mobile
-
-Tailwind CSS responsive utilities are used throughout the application.
-
-## 🛠️ Getting Started
-
-### Prerequisites
-
-Make sure you have installed:
-- Node.js
-- npm
-- Git
-
-Check your versions:
-```
-node --version
-npm --version
-git --version
-```
-
-### 📥 Installation
-
-Clone the repository:
-```
-git clone https://github.com/codingbetas/himanshu-portfolio.git
-```
-
-Move into the project:
-```
-cd himanshu-portfolio
-```
-
-Install dependencies:
-```
 npm install
-```
 
-### ▶️ Development
-
-Start the development server:
-```
+Development
+bash
 npm run dev
-```
 
-Open the application in your browser:
-```
-http://localhost:3000
-```
 
-The development server automatically reloads when source files are modified.
+Open http://localhost:3000.
 
-### 🏭 Production Build
-
-Create a production build:
-```
+Production Build
+bash
 npm run build
-```
-
-Start the production server:
-```
 npm start
-```
 
-### 🔍 Code Quality & Validation
+Deployment
 
-Before committing changes, I recommend running:
-```
-npm run build
-```
+The portfolio is deployed using Vercel.
 
-This verifies that the application can successfully compile for production.
+Individual projects use deployment platforms and infrastructure such as:
 
-You can also inspect the Git working tree with:
-```
-git status
-```
+Vercel: Frontend applications.
+Render: FastAPI services and workers.
+Supabase: Managed PostgreSQL.
+Upstash: Managed Redis.
 
-### 🌐 Deployment
+Deployment configurations and environment variables vary between individual projects.
 
-The portfolio is deployed on Vercel and connected to the GitHub `main` branch for production deployments.
+Career Focus
 
-🌐 **Live Portfolio:** [View Portfolio](https://himanshu-portfolio-murex-rho.vercel.app/)
+I'm currently exploring opportunities in:
 
-The project can also be deployed to other Next.js-compatible hosting platforms such as Railway or similar Node.js hosting providers.
+Backend Engineering
+Python Development
+FastAPI Development
+Platform Engineering
+Distributed Systems
+API Development
+AI Engineering
 
-For deployment, clone the repository, install the dependencies, and use the standard Next.js build and start commands described above.
+I'm particularly interested in engineering teams working on reliable services, distributed applications, asynchronous architectures, and real-world backend challenges.
 
-### 🔐 Environment Variables
+Connect With Me
 
-The portfolio currently does not require sensitive environment variables.
+I'm always interested in discussing backend engineering, system design, distributed systems, and interesting technical challenges.
 
-If environment variables are introduced in the future, they should be stored locally in:
+Email: codewithhr@gmail.com
+LinkedIn: Himanshu Rathod
+GitHub: codingbetas
+Portfolio: himanshu-backend.vercel.app
+License
 
-`.env.local`
+This repository contains the source code for my personal portfolio.
 
-Sensitive credentials should never be committed to GitHub.
+Unless otherwise stated, original portfolio materials are provided for personal viewing and educational reference. Individual project repositories retain their respective licenses.
 
-For production deployments, configure secrets through the hosting provider's environment variable settings.
+Engineered with curiosity. Built with purpose.
 
-## 📈 Future Improvements
-
-Potential future improvements include:
-- Additional quote-source integrations
-- Larger curated quote datasets
-- Persistent quote history
-- More detailed project case studies
-- Advanced project filtering
-- Backend observability
-- Performance monitoring
-- Automated testing
-- CI/CD integration
-- Additional AI-powered portfolio features
-- More interactive architecture visualizations
-  
-## 🎯 Career Focus
-
-I'm currently focused on opportunities involving:
-
-- Software Engineering
-- Backend Engineering
-- Python Development
-- FastAPI
-- Full-Stack Development
-- AI/ML Engineering
-- API Development
-- Scalable Web Applications
-
-I'm particularly interested in roles where I can work on real systems, solve engineering problems, and continue developing strong backend and system-design skills.
-
-## 📫 Contact
-
-If you'd like to discuss software engineering, backend development, AI/ML applications, or potential opportunities:
-
-📧 **Email:** [codewithhr@gmail.com](mailto:codewithhr@gmail.com)
-
-💼 **LinkedIn:** [Himanshu Rathod](https://linkedin.com/in/himanshu-rathod-5815991bb)
-
-
-## 📄 License
-
-This repository represents my personal software engineering portfolio.
-
-Unless otherwise stated, the portfolio source code and original project material are provided for personal viewing and educational reference.
-
-## ⭐ Thanks for Visiting
-
-Thanks for taking the time to explore my portfolio and projects.
-
-If you find something interesting, feel free to explore the individual repositories and implementations.
-
-— Himanshu Rathod
+Turning complex engineering problems into reliable software.
