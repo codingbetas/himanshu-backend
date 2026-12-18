@@ -14,6 +14,10 @@ interface QuoteType {
 const QUOTES_URL =
   "https://raw.githubusercontent.com/dwyl/quotes/main/quotes.json";
 
+const CACHE_TTL_MS = 1000 * 60 * 60; // 1 hour
+
+let quoteCache: { quotes: QuoteType[]; ts: number } | null = null;
+
 function normalize(value: string): string {
   return value.replace(/\s+/g, " ").trim();
 }
@@ -85,41 +89,54 @@ function getProfession(author: string): string {
   return "THINKER";
 }
 
-export async function GET() {
-  try {
-    const response = await fetch(QUOTES_URL, {
-      cache: "no-store",
+async function loadQuotes(): Promise<QuoteType[]> {
+  if (quoteCache && Date.now() - quoteCache.ts < CACHE_TTL_MS) {
+    return quoteCache.quotes;
+  }
+
+  const response = await fetch(QUOTES_URL, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Quote dataset returned ${response.status}`
+    );
+  }
+
+  const data: Quote[] = await response.json();
+
+  const validQuotes: QuoteType[] = data
+    .filter((item) => item.text && item.author)
+    .map((item) => {
+      const text = normalize(item.text!);
+      const author = normalize(item.author!);
+
+      return {
+        text,
+        author,
+        profession: getProfession(author),
+      };
     });
 
-    if (!response.ok) {
-      throw new Error(
-        `Quote dataset returned ${response.status}`
-      );
-    }
+  if (validQuotes.length === 0) {
+    throw new Error("No quotes available");
+  }
 
-    const data: Quote[] = await response.json();
+  quoteCache = {
+    quotes: validQuotes,
+    ts: Date.now(),
+  };
 
-    const validQuotes: QuoteType[] = data
-      .filter((item) => item.text && item.author)
-      .map((item) => {
-        const text = normalize(item.text!);
-        const author = normalize(item.author!);
+  return validQuotes;
+}
 
-        return {
-          text,
-          author,
-          profession: getProfession(author),
-        };
-      });
-
-    if (validQuotes.length === 0) {
-      throw new Error("No quotes available");
-    }
+export async function GET() {
+  try {
+    const quotes = await loadQuotes();
 
     const selected =
-      validQuotes[
-        Math.floor(Math.random() * validQuotes.length)
-      ];
+      quotes[Math.floor(Math.random() * quotes.length)];
 
     return NextResponse.json(selected, {
       status: 200,

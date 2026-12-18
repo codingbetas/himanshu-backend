@@ -1,267 +1,371 @@
 "use client";
-
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, ArrowRight, Code2, Mail } from "lucide-react";
+import { motion } from "framer-motion";
 
-import Projects from "./Projects";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Mail,
+  Moon,
+  Sun,
+  Monitor,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
+
+const GithubIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
+    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.67-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.03.76 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z" />
+  </svg>
+);
+
+const LinkedinIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
+    <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.96V9.15h2.97v9.55ZM6.44 7.84a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19.04 18.7h-2.97v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.76V9.15h2.85v1.3h.04c.4-.75 1.37-1.54 2.82-1.54 3.01 0 3.57 1.98 3.57 4.55v5.24Z" />
+  </svg>
+);
+
 import About from "./About";
+import Skills from "./Skills";
+import Projects from "./Projects";
+import Contact from "./Contact";
 
-const logs = [
-  "GET /api/v1/auth/jwt 200 OK - 12ms",
-  "KAFKA: Consumed 500 events from user-events topic",
-  "CELERY: Executing task process_telemetry[#8932]",
-  "REDIS: Cache HIT for url:custom-alias",
-  "DOCKER: Container sentinella_backend healthy on :8000",
+type Theme = "dark" | "light" | "system";
+
+const themeIcons = {
+  dark: Moon,
+  light: Sun,
+  system: Monitor,
+};
+
+const navigation = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Home() {
-  const [loading, setLoading] = useState(true);
-  const [logIndex, setLogIndex] = useState(0);
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "system";
+    const stored = localStorage.getItem("theme");
+    if (stored === "dark" || stored === "light" || stored === "system") {
+      return stored;
+    }
+    return "system";
+  });
 
-  // Splash Screen Timer (1.5 Seconds)
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1500);
+    const media = window.matchMedia("(prefers-color-scheme: light)");
 
-    return () => clearTimeout(timer);
-  }, []);
+    const applyTheme = () => {
+      const resolvedTheme =
+        theme === "system" ? (media.matches ? "light" : "dark") : theme;
 
-  // System Log Interval
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLogIndex((prev) => (prev + 1) % logs.length);
-    }, 2800);
+      document.documentElement.dataset.theme = resolvedTheme;
+      localStorage.setItem("theme", theme);
+    };
 
-    return () => clearInterval(interval);
-  }, []);
+    applyTheme();
+
+    media.addEventListener("change", applyTheme);
+
+    return () => {
+      media.removeEventListener("change", applyTheme);
+    };
+  }, [theme]);
+
+  const cycleTheme = () => {
+    setTheme((current) => {
+      if (current === "system") return "dark";
+      if (current === "dark") return "light";
+      return "system";
+    });
+  };
+
+  const ThemeIcon = themeIcons[theme];
 
   return (
-    <>
-      {/* ⚡ FLASH NAME INTRO ANIMATION */}
-      <AnimatePresence>
-        {loading && (
-          <motion.div
-            key="intro"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: 0.5,
-              ease: "easeInOut",
-            }}
-            className="fixed inset-0 z-50 bg-neutral-950 flex flex-col items-center justify-center font-mono"
-          >
-            <motion.div
-              initial={{
-                scale: 0.8,
-                opacity: 0,
-              }}
-              animate={{
-                scale: [0.8, 1.1, 1],
-                opacity: 1,
-              }}
-              transition={{
-                duration: 0.8,
-                times: [0, 0.6, 1],
-              }}
-              className="flex items-center gap-3"
-            >
-              <Terminal className="w-8 h-8 text-emerald-400 animate-pulse" />
+    <main className="min-h-screen bg-background text-foreground overflow-hidden">
+      {/* NAVIGATION */}
 
-              <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-widest uppercase">
-                HIMANSHU RATHOD
-              </h1>
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="text-xs text-emerald-500 mt-4 tracking-widest uppercase"
-            >
-              [ INITIALIZING SYSTEM CORE... ]
-            </motion.p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* MAIN WEBSITE CONTENT */}
-      <main className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col justify-between p-6 md:p-16 relative overflow-hidden font-sans">
-        {/* Background Gradients */}
-        <motion.div
-          animate={{
-            scale: [1, 1.1, 1],
-            opacity: [0.15, 0.25, 0.15],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-          }}
-          className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"
-        />
-
-        <motion.div
-          animate={{
-            scale: [1, 1.15, 1],
-            opacity: [0.15, 0.3, 0.15],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-          }}
-          className="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"
-        />
-
-        {/* Top Header */}
-        <header className="flex justify-between items-center z-10 border-b border-neutral-800/80 pb-4 mb-8">
-          <div className="flex items-center space-x-2">
-            <Terminal className="w-5 h-5 text-emerald-400" />
-
-            <span className="font-mono text-sm tracking-wider text-neutral-300 uppercase">
-              Himanshu Rathod
-            </span>
-          </div>
-
-          <div className="flex items-center space-x-4">
-            <div className="hidden sm:flex items-center space-x-2 bg-emerald-950/60 border border-emerald-800/50 px-3 py-1 rounded-full text-xs text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Available for Backend / Software Engineer Roles</span>
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-background/85 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-5 md:px-8 h-[76px] flex items-center justify-between">
+          <a href="#home" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-xl bg-[var(--primary)]/15 border border-[var(--primary)]/30 flex items-center justify-center">
+              <Code2 className="w-5 h-5 text-[var(--primary)]" />
             </div>
 
-            <a
-              href="https://github.com/codingbetas"
-              target="_blank"
-              rel="noreferrer"
-              className="text-neutral-400 hover:text-white transition-colors"
-              title="GitHub Profile"
+            <div>
+              <p className="font-semibold text-sm tracking-tight">
+                Himanshu Rathod
+              </p>
+              <p className="text-[10px] text-[var(--muted)] font-mono tracking-wider">
+                BACKEND ENGINEER
+              </p>
+            </div>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-7">
+            {navigation.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm text-[var(--muted)] hover:text-[var(--primary)] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={cycleTheme}
+              aria-label={`Current theme: ${theme}. Click to change theme.`}
+              title={`Theme: ${theme}`}
+              className="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center hover:bg-[var(--surface-hover)] transition-colors"
             >
-              <Code2 className="w-4 h-4" />
-            </a>
+              <ThemeIcon className="w-4 h-4 text-[var(--primary)]" />
+            </button>
 
             <a
-              href="https://linkedin.com/in/himanshu-rathod-5815991bb"
-              target="_blank"
-              rel="noreferrer"
-              className="text-neutral-400 hover:text-white transition-colors"
-              title="LinkedIn Profile"
+              href="mailto:codewithhr@gmail.com"
+              className="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold hover:opacity-90 transition-opacity"
             >
-              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
+              Let&apos;s Talk
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Hero Section */}
-        <section className="py-12 z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-6xl">
+      {/* HERO */}
+
+      <section
+        id="home"
+        className="relative max-w-6xl mx-auto px-5 md:px-8 pt-20 md:pt-28 pb-24"
+      >
+        {/* Background decoration */}
+
+        <div className="absolute top-10 right-0 w-80 h-80 rounded-full bg-[var(--primary)]/10 blur-[110px] pointer-events-none" />
+
+        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-[var(--secondary)]/10 blur-[100px] pointer-events-none" />
+
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          {/* INTRODUCTION */}
+
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -20,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            transition={{
-              duration: 0.5,
-              delay: 0.2,
-            }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
             className="lg:col-span-7"
           >
-            <p className="font-mono text-xs md:text-sm text-emerald-400 uppercase tracking-widest mb-3">
-              Backend & AI Engineer • Distributed Systems
-            </p>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              Building distributed systems & scalable AI architectures.
+            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[var(--highlight)]/25 bg-[var(--highlight)]/5 mb-8">
+              <span className="w-2 h-2 rounded-full bg-[var(--highlight)]" />
+
+              <span className="text-xs font-medium text-[var(--highlight)]">
+                Open to Backend & Platform Engineering Roles
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 text-[var(--primary)] mb-5">
+              <Sparkles className="w-4 h-4" />
+
+              <span className="font-mono text-xs uppercase tracking-[0.2em]">
+                Hello, I&apos;m
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.12] mb-6">
+              Himanshu
+              <span className="block text-[var(--primary)] mt-2">Rathod.</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mb-8 leading-relaxed">
-              Specialized in Python, FastAPI, Kafka, and Redis. I architect
-              event-driven microservices and real-time data pipelines.
+            <h2 className="text-xl md:text-2xl font-semibold mb-5">
+              Backend Developer building
+              <span className="text-[var(--secondary)]">
+                {" "}
+                reliable digital experiences.
+              </span>
+            </h2>
+
+            <p className="text-sm md:text-base text-[var(--muted)] leading-8 max-w-xl mb-9">
+              I build concurrency-safe backend systems with Python, FastAPI,
+              PostgreSQL, and Redis — distributed locking, idempotent payments,
+              async pipelines, and state machines. 41 pytest tests across my
+              three most-tested projects, two live deployments, and a set of
+              distributed-systems repos on GitHub.
             </p>
 
-            <div className="flex flex-wrap gap-4 items-center">
+            {/* ACTIONS */}
+
+            <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="flex items-center gap-2 bg-white text-black font-semibold px-6 py-3 rounded-lg hover:bg-neutral-200 transition-all text-sm"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--primary)] text-white text-sm font-semibold hover:opacity-90 hover:-translate-y-0.5 transition-all shadow-lg shadow-violet-900/20"
               >
-                <span>View Projects & Code</span>
+                Explore My Work
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
-                href="mailto:codewithhr@gmail.com"
-                className="flex items-center gap-2 border border-neutral-700 bg-neutral-900/80 hover:bg-neutral-800 text-neutral-200 font-medium px-6 py-3 rounded-lg transition-all text-sm"
+                href="/resume.pdf"
+                download="Himanshu_Rathod_Resume.pdf"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[var(--border)] hover:bg-[var(--surface-hover)] text-sm font-semibold transition-colors"
               >
-                <Mail className="w-4 h-4" />
-                <span>Get in Touch</span>
+                Download Resume
+                <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
-          </motion.div>
 
-          {/* Terminal Widget */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: 20,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            transition={{
-              duration: 0.5,
-              delay: 0.4,
-            }}
-            className="lg:col-span-5 bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 font-mono text-xs shadow-2xl"
-          >
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800">
-              <div className="flex space-x-1.5">
-                <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-              </div>
+            {/* SOCIAL LINKS */}
 
-              <span className="text-neutral-500 text-[10px] uppercase tracking-wider">
-                System Execution Monitor
+            <div className="flex items-center gap-5 mt-10">
+              <a
+                href="https://github.com/codingbetas"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="text-[var(--muted)] hover:text-[var(--primary)] transition-colors"
+              >
+                <GithubIcon />
+              </a>
+
+              <a
+                href="https://linkedin.com/in/himanshu-rathod-5815991bb"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-[var(--muted)] hover:text-[var(--secondary)] transition-colors"
+              >
+                <LinkedinIcon />
+              </a>
+
+              <a
+                href="mailto:codewithhr@gmail.com"
+                aria-label="Email"
+                className="text-[var(--muted)] hover:text-[var(--highlight)] transition-colors"
+              >
+                <Mail className="w-5 h-5" />
+              </a>
+
+              <span className="text-xs text-[var(--muted)]">
+                Let&apos;s connect and build something meaningful.
               </span>
             </div>
+          </motion.div>
 
-            <div className="space-y-2 text-neutral-400 min-h-[120px] flex flex-col justify-center">
-              <p className="text-neutral-500">
-                $ systemctl status backend.service
-              </p>
+          {/* DEVELOPER VISUAL */}
 
-              <p className="text-emerald-400">
-                ● Active: running (high-throughput mode)
-              </p>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, x: 15 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 0.75, delay: 0.15 }}
+            className="lg:col-span-5 relative"
+          >
+            <div className="relative max-w-md mx-auto">
+              {/* Decorative glow */}
 
-              <motion.p
-                key={logIndex}
-                initial={{
-                  opacity: 0,
-                  y: 4,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                className="text-neutral-200 bg-neutral-950 p-2 rounded border border-neutral-800/60"
-              >
-                &gt; {logs[logIndex]}
-              </motion.p>
+              <div className="absolute inset-8 bg-[var(--primary)]/15 blur-[70px] rounded-full" />
+
+              <div className="relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 md:p-9 shadow-2xl">
+                <div className="flex items-center justify-between mb-9">
+                  <div className="flex items-center gap-2">
+                    <Terminal className="w-4 h-4 text-[var(--primary)]" />
+                    <span className="text-xs font-mono text-[var(--muted)]">
+                      developer.profile
+                    </span>
+                  </div>
+
+                  <span className="text-[10px] font-mono text-[var(--highlight)]">
+                    ● AVAILABLE
+                  </span>
+                </div>
+
+                {/* Avatar-style visual */}
+
+                <div className="flex justify-center mb-8">
+                  <div className="relative w-40 h-40 rounded-full bg-gradient-to-br from-violet-500/30 via-indigo-500/20 to-cyan-400/30 border border-[var(--primary)]/30 flex items-center justify-center">
+                    <div className="absolute inset-3 rounded-full border border-dashed border-[var(--primary)]/40 animate-[spin_25s_linear_infinite]" />
+
+                    <div className="w-28 h-28 rounded-full bg-[var(--surface-hover)] flex items-center justify-center border border-[var(--border)] shadow-xl">
+                      <span className="text-4xl font-bold tracking-tighter text-[var(--primary)]">
+                        HR
+                      </span>
+                    </div>
+
+                    <div className="absolute -right-1 top-7 w-10 h-10 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] flex items-center justify-center">
+                      <Code2 className="w-5 h-5 text-[var(--secondary)]" />
+                    </div>
+
+                    <div className="absolute -left-2 bottom-7 w-10 h-10 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] flex items-center justify-center">
+                      <Sparkles className="w-5 h-5 text-[var(--highlight)]" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="text-center mb-8">
+                  <h3 className="text-xl font-bold mb-2">
+                    Learning. Building. Growing.
+                  </h3>
+
+                  <p className="text-xs text-[var(--muted)]">
+                    Passionate about backend engineering and practical problem
+                    solving.
+                  </p>
+                </div>
+
+                <div className="border-t border-[var(--border)] pt-6">
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-[var(--muted)] mb-4">
+                    Current Technology Stack
+                  </p>
+
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {[
+                      "Python",
+                      "FastAPI",
+                      "PostgreSQL",
+                      "Redis",
+                      "Kafka",
+                      "Docker",
+                      "Celery",
+                    ].map((skill) => (
+                      <span
+                        key={skill}
+                        className="text-[11px] px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--foreground)]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating decoration */}
+
+              <div className="absolute -top-5 -right-4 px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-xl hidden sm:block">
+                <p className="text-[10px] text-[var(--muted)]">Focus</p>
+                <p className="text-xs font-semibold text-[var(--secondary)]">
+                  Backend Engineering
+                </p>
+              </div>
             </div>
           </motion.div>
-        </section>
+        </div>
+      </section>
 
-        {/* About Section */}
+      {/* MAIN PORTFOLIO SECTIONS */}
+
+      <div className="relative max-w-6xl mx-auto px-5 md:px-8">
         <About />
 
-        {/* Projects Grid Section */}
+        <Skills />
+
         <Projects />
-      </main>
-    </>
+
+        <Contact />
+      </div>
+    </main>
   );
 }

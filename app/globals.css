@@ -1,26 +1,218 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================
+   DARK THEME
+========================================= */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #090d18;
+  --foreground: #e2e8f0;
+
+  --surface: #111827;
+  --surface-hover: #1e293b;
+
+  --border: #334155;
+  --muted: #94a3b8;
+
+  --primary: #a78bfa;
+  --secondary: #67e8f9;
+  --highlight: #34d399;
 }
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+
+  --border: #dbe3ed;
+  --muted: #475569;
+
+  --primary: #635bdb;
+  --secondary: #0891b2;
+  --highlight: #059669;
+}
+
+/* =========================================
+   TAILWIND THEME
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   BASE STYLES
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+  min-height: 100%;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   REUSABLE THEME UTILITIES
+========================================= */
+
+.theme-text {
+  color: var(--foreground);
+}
+
+.theme-muted,
+.theme-body {
+  color: var(--muted);
+}
+
+.theme-primary {
+  color: var(--primary);
+}
+
+.theme-adaptive-white,
+.theme-heading {
+  color: var(--foreground);
+}
+
+.theme-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.theme-card:hover {
+  border-color: var(--primary);
+}
+
+.theme-panel {
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.theme-chip {
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.theme-divider {
+  border-color: var(--border);
+}
+
+/* =========================================
+   LIGHT MODE: LEGACY TAILWIND SUPPORT
+   Keeps existing components working.
+========================================= */
+
+:root[data-theme="light"] .bg-neutral-950,
+:root[data-theme="light"] .bg-neutral-900,
+:root[data-theme="light"] .bg-neutral-900\/90,
+:root[data-theme="light"] .bg-neutral-900\/80,
+:root[data-theme="light"] .bg-neutral-900\/70,
+:root[data-theme="light"] .bg-neutral-900\/60,
+:root[data-theme="light"] .bg-neutral-900\/50,
+:root[data-theme="light"] .bg-neutral-900\/40 {
+  background-color: var(--surface) !important;
+}
+
+:root[data-theme="light"] .bg-neutral-800,
+:root[data-theme="light"] .bg-neutral-800\/90,
+:root[data-theme="light"] .bg-neutral-800\/80,
+:root[data-theme="light"] .bg-neutral-800\/70,
+:root[data-theme="light"] .bg-neutral-800\/60 {
+  background-color: var(--surface-hover) !important;
+}
+
+:root[data-theme="light"] .text-white,
+:root[data-theme="light"] .text-neutral-100,
+:root[data-theme="light"] .text-neutral-200,
+:root[data-theme="light"] .text-neutral-300 {
+  color: var(--foreground) !important;
+}
+
+:root[data-theme="light"] .text-neutral-400,
+:root[data-theme="light"] .text-neutral-500,
+:root[data-theme="light"] .text-neutral-600 {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="light"] .border-neutral-800,
+:root[data-theme="light"] .border-neutral-800\/90,
+:root[data-theme="light"] .border-neutral-800\/70,
+:root[data-theme="light"] .border-neutral-800\/60,
+:root[data-theme="light"] .border-neutral-700,
+:root[data-theme="light"] .border-neutral-700\/80,
+:root[data-theme="light"] .border-neutral-700\/50,
+:root[data-theme="light"] .border-neutral-700\/40,
+:root[data-theme="light"] .border-neutral-700\/30 {
+  border-color: var(--border) !important;
+}
+
+/* =========================================
+   SMOOTH THEME TRANSITIONS
+========================================= */
+
+body,
+section,
+article,
+header,
+.theme-card,
+.theme-panel,
+.theme-chip,
+a,
+button {
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
