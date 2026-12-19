@@ -210,8 +210,8 @@ export default function Home() {
               </a>
 
               <a
-                href="/resume.pdf"
-                download="Himanshu_Rathod_Resume.pdf"
+                href="/Himanshu_Rathod-Resume.pdf"
+                download="Himanshu_Rathod-Resume.pdf"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[var(--border)] hover:bg-[var(--surface-hover)] text-sm font-semibold transition-colors"
               >
                 Download Resume

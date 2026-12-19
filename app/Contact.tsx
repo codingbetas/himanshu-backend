@@ -156,8 +156,8 @@ export default function Contact() {
             </div>
 
             <a
-              href="/resume.pdf"
-              download="Himanshu_Rathod_Resume.pdf"
+              href="/Himanshu_Rathod-Resume.pdf"
+              download="Himanshu_Rathod-Resume.pdf"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-semibold rounded-lg transition-colors whitespace-nowrap"
             >
               <Download className="w-4 h-4" />
