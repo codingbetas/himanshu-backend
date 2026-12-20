@@ -36,7 +36,14 @@ const projects: Project[] = [
     description:
       "Production-style SaaS billing backend. Razorpay webhooks with HMAC-SHA256 signature verification, transactional outbox pattern, idempotency-key middleware with PostgreSQL row-level locking, Redis-backed distributed rate limiting, Argon2 password hashing, and an AI System Architect studio (OpenAI SDK, BYOK for Groq/Gemini/OpenRouter) that generates Mermaid architecture diagrams and API contracts.",
     metric: "Live Vercel Frontend + Render API • 17 commits in Dec 2026",
-    tech: ["FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Redis", "Razorpay", "Next.js 16"],
+    tech: [
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "PostgreSQL",
+      "Redis",
+      "Razorpay",
+      "Next.js 16",
+    ],
     liveUrl: "https://saas-subscription-system.vercel.app/",
     docsUrl: "https://saas-subscription-system.onrender.com/docs",
     githubUrl: "https://github.com/codingbetas/saas-subscription-system",
@@ -49,7 +56,15 @@ const projects: Project[] = [
     description:
       "Booking API with JWT auth and 3-role RBAC, a 5-state booking machine with strict transition validation, and Redis distributed locking to prevent concurrent double-booking — verified with a concurrency test. 23 pytest tests covering auth, RBAC, state machine, and locking.",
     metric: "Live Render API • 23 pytest tests",
-    tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "SQLAlchemy", "Alembic", "Pytest"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "SQLAlchemy",
+      "Alembic",
+      "Pytest",
+    ],
     docsUrl: "https://beautician-booking.onrender.com/docs",
     githubUrl: "https://github.com/codingbetas/beautician-booking",
     featured: true,
@@ -96,7 +111,14 @@ const projects: Project[] = [
     description:
       "Real-time chat backend with FastAPI, WebSockets, PostgreSQL, and JWT. Stateful connection management and persistent message history.",
     metric: "WebSockets • Stateful Connection Management",
-    tech: ["Python", "FastAPI", "WebSockets", "PostgreSQL", "SQLAlchemy", "JWT"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "WebSockets",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "JWT",
+    ],
     githubUrl: "https://github.com/codingbetas/chat-backend",
     featured: false,
     icon: <MessageSquare className="w-5 h-5 text-cyan-500" />,
@@ -268,9 +290,11 @@ export default function Projects() {
         </h2>
 
         <p className="theme-body text-sm mt-2 max-w-2xl leading-relaxed">
-          Six backend projects — concurrency-safe payments, distributed locking,
-          idempotent APIs, async pipelines, and state machines. 41 pytest tests
-          across the three most-tested projects, with two live deployments.
+          6 featured backend projects (plus 8 additional GitHub repositories) —
+          concurrency-safe payments, distributed locking, idempotent APIs, async
+          pipelines, and state machines. 41 pytest tests across the three
+          most-tested projects, with two live deployments across Vercel and
+          Render.
         </p>
       </div>
 

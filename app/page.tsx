@@ -193,9 +193,9 @@ export default function Home() {
             <p className="text-sm md:text-base text-[var(--muted)] leading-8 max-w-xl mb-9">
               I build concurrency-safe backend systems with Python, FastAPI,
               PostgreSQL, and Redis — distributed locking, idempotent payments,
-              async pipelines, and state machines. 41 pytest tests across my
-              three most-tested projects, two live deployments, and a set of
-              distributed-systems repos on GitHub.
+              async pipelines, and state machines. 6 featured backend projects
+              (plus 8 additional GitHub repositories), 41 pytest tests across my
+              three most-tested projects, and two live deployments.
             </p>
 
             {/* ACTIONS */}
